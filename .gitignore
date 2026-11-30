@@ -1,3 +1,4 @@
+# Exclude build artifacts, local tools, and operating-system metadata.
 .lake/
 .tooling/
 .DS_Store
