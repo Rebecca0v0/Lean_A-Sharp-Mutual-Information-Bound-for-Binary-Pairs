@@ -13,6 +13,8 @@ public import Mathlib.Topology.Order.IntermediateValue
 
 Curvature and local KL ratios yield the channel bound `eta` and constraints on
 supporting contacts.
+
+Key results: `S_le_eta`, `S_distinguishedInput_eq_eta`, `rhoSquared_two_roots`.
 -/
 
 namespace BinaryPairBound
