@@ -11,18 +11,13 @@ public import Mathlib.Topology.Order.IntermediateValue
 /-!
 # Curvature, channel bounds, and contact geometry
 
-从熵曲线的导数得到曲率形状，证明局部比值、信道上界eta及接触点的几何限制。
-
-Read the sections below in order: they develop one mathematical goal in this file.
-All theorem names and mathematical statements from the original development are retained.
+Curvature and local KL ratios yield the channel bound `eta` and constraints on
+supporting contacts.
 -/
 
 namespace BinaryPairBound
 
-/-! ## The curvature formula and distinguished input
-
-计算熵曲线的二阶导数，并定义局部比值、信道上界 eta 和特殊输入位置。
--/
+/-! ## The curvature formula and distinguished input -/
 
 @[expose] public noncomputable section Curvature
 
@@ -283,10 +278,7 @@ lemma rhoSquared_distinguishedInput {c d : ℝ} (hc : c ∈ Set.Ioo (0 : ℝ) 1)
 
 end Curvature
 
-/-! ## A uniform coefficient bound for a fixed channel
-
-利用曲线的凸性，证明固定信道下所有输入的系数都不超过 eta。
--/
+/-! ## A uniform coefficient bound for a fixed channel -/
 
 public section ChannelCap
 
@@ -438,10 +430,7 @@ theorem ratio_lt_eta {s c d x : ℝ} (hs : s ∈ Set.Ioo (0 : ℝ) 1)
 
 end ChannelCap
 
-/-! ## The local ratio and the exact merging coefficient
-
-证明局部比值不超过真实系数 S，并证明在特殊输入位置 S 恰好等于 eta。
--/
+/-! ## The local ratio and the exact merging coefficient -/
 
 public section LocalCoefficient
 
@@ -519,10 +508,7 @@ theorem S_distinguishedInput_eq_eta {c d : ℝ}
 
 end LocalCoefficient
 
-/-! ## Convexity regions and supporting-contact geometry
-
-确定曲线哪些区间是凸的、哪些是凹的，并限制支撑切线的接触点位置。
--/
+/-! ## Convexity regions and supporting-contact geometry -/
 
 public section ContactGeometry
 

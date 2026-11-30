@@ -9,18 +9,13 @@ public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 /-!
 # Every interior maximizer has merging contacts
 
-把约束取满、极大值处导数为零与严格导数符号结合，排除内部非合并极大值。
-
-Read the sections below in order: they develop one mathematical goal in this file.
-All theorem names and mathematical statements from the original development are retained.
+Cap saturation and stationarity along feasible variations exclude distinct contacts at
+an interior maximizer.
 -/
 
 namespace BinaryPairBound
 
-/-! ## An interior maximizer uses the full coefficient constraint
-
-证明内部的极大值必须用满约束，即 S 等于指定的系数上界。
--/
+/-! ## An interior maximizer uses the full coefficient constraint -/
 
 public noncomputable section CapSaturation
 
@@ -72,10 +67,7 @@ theorem interior_cap_maximizer_saturates {lam s c d : ℝ}
 
 end CapSaturation
 
-/-! ## A maximizer has zero derivative along feasible variations
-
-证明如果当前点已经使互信息最大，那么沿允许的光滑变化方向，其导数必须为零。
--/
+/-! ## A maximizer has zero derivative along feasible variations -/
 
 public section MaximizerVariations
 
@@ -117,10 +109,7 @@ theorem IsCapMaximizer.output_family_deriv_eq_zero {lam s c d : ℝ} {kf : ℝ �
 
 end MaximizerVariations
 
-/-! ## Excluding distinct contacts at an interior maximizer
-
-用严格导数与极大值处导数为零的矛盾，证明内部极大值只能位于特殊输入位置。
--/
+/-! ## Excluding distinct contacts at an interior maximizer -/
 
 public section InteriorMaximizer
 

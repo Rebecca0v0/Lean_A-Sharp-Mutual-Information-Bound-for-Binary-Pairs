@@ -10,18 +10,13 @@ public import Mathlib.Analysis.Calculus.ImplicitContDiff
 /-!
 # Construction of smooth feasible contact families
 
-计算接触方程与互信息的导数，验证隐函数定理条件，构造真正保持约束的光滑变化。
-
-Read the sections below in order: they develop one mathematical goal in this file.
-All theorem names and mathematical statements from the original development are retained.
+An invertible contact Jacobian allows the implicit function theorem to construct smooth
+families preserving the coefficient constraint.
 -/
 
 namespace BinaryPairBound
 
-/-! ## Contact equations and their derivatives
-
-把接触条件写成一个方程，并计算这个方程对各个参数的导数。
--/
+/-! ## Contact equations and their derivatives -/
 
 @[expose] public noncomputable section Perturbation
 
@@ -163,10 +158,7 @@ theorem contactGap_implicit_slope_q (lam s qv kv r v : ℝ)
 
 end Perturbation
 
-/-! ## Information in input, output, and slope coordinates
-
-改用输入概率、输出概率和信道斜率描述互信息，计算这些量变化时互信息的导数。
--/
+/-! ## Information in input, output, and slope coordinates -/
 
 @[expose] public noncomputable section InformationPerturbation
 
@@ -541,10 +533,7 @@ theorem informationCoords_contact_curve_deriv_pos
 
 end InformationPerturbation
 
-/-! ## Invertibility of the contact equations
-
-证明接触方程的关键行列式不为零，为应用隐函数定理准备条件。
--/
+/-! ## Invertibility of the contact equations -/
 
 @[expose] public noncomputable section ContactJacobian
 
@@ -646,10 +635,7 @@ theorem contactJacobianDet_neg {lam s c d r : ℝ}
 
 end ContactJacobian
 
-/-! ## The implicit function theorem and actual feasible families
-
-用隐函数定理构造光滑变化的一族接触点和信道，并证明变化后仍满足系数约束。
--/
+/-! ## The implicit function theorem and actual feasible families -/
 
 @[expose] public noncomputable section ContactFamily
 

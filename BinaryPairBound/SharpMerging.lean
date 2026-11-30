@@ -6,18 +6,13 @@ public import BinaryPairBound.ChannelGeometry
 /-!
 # Sharp bound and attainment at the merging input
 
-在特殊输入位置证明主不等式与完整取等条件，并构造每个系数值的DSBS达到例子。
-
-Read the sections below in order: they develop one mathematical goal in this file.
-All theorem names and mathematical statements from the original development are retained.
+The sharp bound and equality cases at the merging input, with DSBS witnesses attaining
+every admissible coefficient.
 -/
 
 namespace BinaryPairBound
 
-/-! ## Posterior entropy and the sharp bound at merging
-
-用后验分布的熵证明互信息的 eta 上界，并确定取等时的 DSBS 形式。
--/
+/-! ## Posterior entropy and the sharp bound at merging -/
 
 @[expose] public noncomputable section Merging
 
@@ -272,10 +267,7 @@ theorem merging_eq_iff_dsbs {s c d : ℝ} (hs : s ∈ Set.Ioo (0 : ℝ) 1)
 
 end Merging
 
-/-! ## The bound and equality expressed using the actual coefficient
-
-在接触点合并的特殊输入位置，把 eta 上界改写为真实系数 S 的尖锐上界。
--/
+/-! ## The bound and equality expressed using the actual coefficient -/
 
 public section MergingSharp
 
@@ -296,10 +288,7 @@ theorem merging_sharp_eq_iff_dsbs {c d : ℝ} (hc : c ∈ Set.Ioo (0 : ℝ) 1)
 
 end MergingSharp
 
-/-! ## DSBS witnesses attaining every coefficient
-
-计算 DSBS 的系数，并对每个允许的系数值构造一个达到上界的 DSBS。
--/
+/-! ## DSBS witnesses attaining every coefficient -/
 
 @[expose] public noncomputable section SymmetricSource
 

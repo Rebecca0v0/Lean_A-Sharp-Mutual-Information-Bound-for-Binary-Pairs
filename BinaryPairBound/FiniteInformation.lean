@@ -10,18 +10,13 @@ public import Mathlib.Tactic.Positivity
 /-!
 # Finite laws and the standard KL contraction coefficient
 
-从有限概率分布、信道和密度熵出发，完整证明内部系数与通常KL比值定义的对应，包括零概率与满支持特例。
-
-Read the sections below in order: they develop one mathematical goal in this file.
-All theorem names and mathematical statements from the original development are retained.
+Develop finite laws and channels, and identify the contraction coefficient
+with the standard KL-ratio supremum, including zero-mass atoms.
 -/
 
 namespace BinaryPairBound
 
-/-! ## Finite probability laws, channels, and density entropy
-
-定义有限字母表上的概率分布、信道和密度熵，并证明经过信道后密度熵不增加。
--/
+/-! ## Finite probability laws, channels, and density entropy -/
 
 @[expose] public noncomputable section FiniteEntropy
 
@@ -144,10 +139,7 @@ end FiniteInfo
 
 end FiniteEntropy
 
-/-! ## The internal entropy contraction coefficient
-
-用密度熵比值定义内部系数，证明它在 0 与 1 之间且给出有效的收缩上界。
--/
+/-! ## The internal entropy contraction coefficient -/
 
 @[expose] public noncomputable section FiniteContraction
 
@@ -299,10 +291,7 @@ end FiniteInfo
 
 end FiniteContraction
 
-/-! ## Identifying density ratios with finite KL ratios
-
-证明密度熵比值等于支持范围内的 KL 比值，从而把内部系数接到概率分布的 KL 表达式。
--/
+/-! ## Identifying density ratios with finite KL ratios -/
 
 @[expose] public noncomputable section FiniteKL
 
@@ -490,10 +479,7 @@ end FiniteInfo
 
 end FiniteKL
 
-/-! ## The standard coefficient, excluding the unchanged input
-
-从 KL 候选分布中排除 Q=P，并证明这个标准系数与内部系数相等；无候选分布时取零。
--/
+/-! ## The standard coefficient, excluding the unchanged input -/
 
 @[expose] public noncomputable section FiniteKLStandard
 
@@ -794,10 +780,7 @@ end FiniteInfo
 
 end AGKNGeneral
 
-/-! ## Recovering a joint law from its marginal and conditional channel
-
-把有限联合分布拆成输入边缘分布与条件信道，证明零概率条件行的任意选择不改变系数。
--/
+/-! ## Recovering a joint law from its marginal and conditional channel -/
 
 @[expose] public noncomputable section FiniteJoint
 

@@ -10,18 +10,13 @@ public import Mathlib.Tactic.Linarith
 /-!
 # Mutual information, relabeling, and endpoint equality
 
-证明互信息和phi的基本性质，处理0/1端点与二元符号重标记。
-
-Read the sections below in order: they develop one mathematical goal in this file.
-All theorem names and mathematical statements from the original development are retained.
+Bounds for mutual information and `phi`, invariance under relabeling, and equality at
+coefficient endpoints.
 -/
 
 namespace BinaryPairBound
 
-/-! ## Mutual information and its endpoint values
-
-证明二元互信息介于 0 和 log 2 之间，并说明什么时候取到这两个端点。
--/
+/-! ## Mutual information and its endpoint values -/
 
 public section Information
 
@@ -152,10 +147,7 @@ theorem J_eq_log_two_iff {s c d : ℝ} (hv : Valid s c d) :
 
 end Information
 
-/-! ## Changing binary labels
-
-证明交换二元符号的 0、1 标签不会改变需要比较的互信息与系数。
--/
+/-! ## Changing binary labels -/
 
 public section Symmetry
 
@@ -259,10 +251,7 @@ lemma valid_simultaneous_flip {s c d : ℝ} (hv : Valid s c d) :
 
 end Symmetry
 
-/-! ## The sharp bound function and scalar entropy inequalities
-
-证明上界函数 phi 的单调性及后面所需的熵不等式。
--/
+/-! ## The sharp bound function and scalar entropy inequalities -/
 
 @[expose] public noncomputable section ScalarEntropy
 
@@ -571,10 +560,7 @@ theorem posteriorEntropyCurve_jensen {a b w : ℝ}
 
 end ScalarEntropy
 
-/-! ## Complete equality classification at coefficients zero and one
-
-单独完成 S=0 和 S=1 时的主定理及取等条件。
--/
+/-! ## Complete equality classification at coefficients zero and one -/
 
 public section Endpoints
 

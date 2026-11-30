@@ -8,18 +8,13 @@ public import Mathlib.Analysis.Convex.Jensen
 /-!
 # Interior contacts and global supporting tangents
 
-证明所需接触点位于内部，并证明局部双切条件给出全局KL约束及唯一性。
-
-Read the sections below in order: they develop one mathematical goal in this file.
-All theorem names and mathematical statements from the original development are retained.
+Interior contact points and outer bitangents establish the global KL constraint and
+uniqueness of the supporting line.
 -/
 
 namespace BinaryPairBound
 
-/-! ## Existence and order of interior contacts
-
-证明所需的不同接触点位于概率区间内部，并确定它们的先后位置。
--/
+/-! ## Existence and order of interior contacts -/
 
 public section ContactEndpoints
 
@@ -262,10 +257,7 @@ theorem exists_ordered_interior_contacts {s c d : ℝ} (hs : s ∈ Ioo (0 : ℝ)
 
 end ContactEndpoints
 
-/-! ## From two contacts to global support and uniqueness
-
-证明满足两个外侧接触条件的切线支撑整条曲线，因此满足全局 KL 约束。
--/
+/-! ## From two contacts to global support and uniqueness -/
 
 public section ContactFeasibility
 

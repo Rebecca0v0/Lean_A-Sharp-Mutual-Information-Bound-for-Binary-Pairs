@@ -6,18 +6,13 @@ public import BinaryPairBound.BinaryRandomVariables
 /-!
 # Bidirectional bounds, strictness, and attainment
 
-把反向信道、两方向最小上界、系数不等的严格性及相同系数的达到结果完整连接到实际随机变量。
-
-Read the sections below in order: they develop one mathematical goal in this file.
-All theorem names and mathematical statements from the original development are retained.
+Prove the bidirectional minimum bound, strictness for unequal coefficients,
+and attainment at equal coefficients, including random-variable formulations.
 -/
 
 namespace BinaryPairBound
 
-/-! ## Bayes reversal and scalar bidirectional conclusions
-
-交换输入和输出得到反向信道，并证明双向最小上界、系数不等时严格不等式及系数相等时的达到例子。
--/
+/-! ## Bayes reversal and scalar bidirectional conclusions -/
 
 @[expose] public noncomputable section ReverseChannel
 
@@ -235,10 +230,7 @@ theorem equal_directed_cap_optimum {lam : ℝ} (hlam : lam ∈ Set.Icc (0 : ℝ)
 
 end ReverseChannel
 
-/-! ## Bidirectional conclusions for actual random variables
-
-把正反向系数的最小上界及系数不等时的严格不等式，写成实际二元随机变量的结论。
--/
+/-! ## Bidirectional conclusions for actual random variables -/
 
 @[expose] public noncomputable section RandomVariableDirections
 

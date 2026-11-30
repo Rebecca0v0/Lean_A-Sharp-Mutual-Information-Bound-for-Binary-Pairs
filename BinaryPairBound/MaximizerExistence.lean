@@ -8,18 +8,13 @@ public import Mathlib.Topology.Order.Compact
 /-!
 # Existence and nondegeneracy of constrained maximizers
 
-证明给定系数上界时互信息取得最大值，并排除非平凡极大值的退化情况。
-
-Read the sections below in order: they develop one mathematical goal in this file.
-All theorem names and mathematical statements from the original development are retained.
+Mutual information attains a maximum under a coefficient cap, and nontrivial maximizers
+admit a nondegenerate normalization.
 -/
 
 namespace BinaryPairBound
 
-/-! ## Closed constraints and existence of a maximum
-
-证明在给定系数上界的约束下，互信息确实存在最大值。
--/
+/-! ## Closed constraints and existence of a maximum -/
 
 @[expose] public noncomputable section Compactness
 
@@ -142,10 +137,7 @@ theorem exists_normalized_cap_maximizer {lam : ℝ} (hlam : 0 ≤ lam) :
 
 end Compactness
 
-/-! ## Nondegeneracy and normalization of maximizers
-
-定义“在系数上界约束下使互信息最大”，并证明中间系数范围的极大值不是退化情形。
--/
+/-! ## Nondegeneracy and normalization of maximizers -/
 
 @[expose] public section Optimization
 

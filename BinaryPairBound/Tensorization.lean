@@ -5,18 +5,13 @@ public import BinaryPairBound.FiniteInformation
 /-!
 # Exact tensorization for independent finite sources
 
-从log-sum和熵凸性证明乘积收缩，再得到所有正整数份IID样本的精确系数。
-
-Read the sections below in order: they develop one mathematical goal in this file.
-All theorem names and mathematical statements from the original development are retained.
+Prove entropy convexity, product contraction, and exact tensorization
+for every positive number of IID copies.
 -/
 
 namespace BinaryPairBound
 
-/-! ## Log-sum and convexity with zero-mass atoms
-
-证明 log-sum 不等式和密度熵的凸性，允许概率表中存在零项。
--/
+/-! ## Log-sum and convexity with zero-mass atoms -/
 
 @[expose] public noncomputable section FiniteEntropyConvex
 
@@ -153,10 +148,7 @@ end FiniteInfo
 
 end FiniteEntropyConvex
 
-/-! ## Product contraction and exact IID tensorization
-
-证明独立乘积的收缩性质，并证明任意正数份 IID 样本的系数等于单份样本的系数。
--/
+/-! ## Product contraction and exact IID tensorization -/
 
 @[expose] public noncomputable section FiniteTensorization
 

@@ -79,10 +79,7 @@ def tangent (lam s c d x : ℝ) : ℝ :=
 
 end Definitions
 
-/-! ## The statement of Theorem 2.1
-
-把主定理的不等式与完整取等条件写成 Lean 命题；这里陈述目标，还没有证明目标。
--/
+/-! ## The statement of Theorem 2.1 -/
 
 @[expose] public section Specification
 
@@ -100,10 +97,7 @@ def MainTheorem : Prop := SharpBound ∧ EqualityClassification
 
 end Specification
 
-/-! ## The entropy formula and the usual Bernoulli KL expression
-
-证明代码中的熵与 KL 公式等于通常的数学表达，并写出熵曲线到切线的差。
--/
+/-! ## The entropy formula and the usual Bernoulli KL expression -/
 
 public noncomputable section Entropy
 
@@ -137,10 +131,7 @@ theorem D_eq_log_ratio {x y : ℝ} (hx : x ∈ Set.Icc (0 : ℝ) 1)
 
 end Entropy
 
-/-! ## Actual derivatives and the complete proof of equation (4.1)
-
-证明论文公式 (4.1)：曲线与切线之间的差，可以写成两个 KL 项的差。
--/
+/-! ## Actual derivatives and the complete proof of equation (4.1) -/
 
 public section TangentGap
 
@@ -227,10 +218,7 @@ theorem equation_4_1_log_ratio (lam s c d x : ℝ)
 
 end TangentGap
 
-/-! ## KL positivity and contraction through a binary channel
-
-在明确的概率范围内证明 KL 的正性，以及通过信道后 KL 不会增加。
--/
+/-! ## KL positivity and contraction through a binary channel -/
 
 public section Divergence
 
@@ -343,10 +331,7 @@ theorem D_dataProcessing {s c d x : ℝ}
 
 end Divergence
 
-/-! ## Derivatives of the KL expression
-
-计算概率位于 0 与 1 之间时 KL 对各个参数的导数。
--/
+/-! ## Derivatives of the KL expression -/
 
 @[expose] public noncomputable section DivergenceCalculus
 
@@ -399,10 +384,7 @@ theorem hasDerivAt_D_right {x y : ℝ} (hx : x ∈ Set.Ioo (0 : ℝ) 1)
 
 end DivergenceCalculus
 
-/-! ## The coefficient S and its equivalent KL and tangent constraints
-
-证明 S 确实位于 0 与 1 之间，并把系数上界改写为对所有测试输入都成立的 KL 不等式和支撑切线条件。
--/
+/-! ## The coefficient S and its equivalent KL and tangent constraints -/
 
 public section Contraction
 

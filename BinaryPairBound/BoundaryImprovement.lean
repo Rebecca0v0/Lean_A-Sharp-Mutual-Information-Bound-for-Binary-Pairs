@@ -9,18 +9,13 @@ public import BinaryPairBound.InteriorMaximizers
 /-!
 # Boundary coefficient, continuation, and strict improvement
 
-计算边界系数，构造保持系数的内部路径，证明沿路径互信息严格增大。
-
-Read the sections below in order: they develop one mathematical goal in this file.
-All theorem names and mathematical statements from the original development are retained.
+A continuation from a nontrivial boundary channel preserves the coefficient and strictly
+increases mutual information.
 -/
 
 namespace BinaryPairBound
 
-/-! ## The exact coefficient on a one-zero-transition channel
-
-当信道一个转移概率为零时，计算边界上的真实系数 S。
--/
+/-! ## The exact coefficient on a one-zero-transition channel -/
 
 public noncomputable section BoundaryCoefficient
 
@@ -179,10 +174,7 @@ theorem S_zero_left {s d : ℝ} (hs : s ∈ Ioo (0 : ℝ) 1)
 
 end BoundaryCoefficient
 
-/-! ## A continuous interior path preserving the coefficient
-
-从边界信道构造进入内部的连续路径，同时保持系数值不变。
--/
+/-! ## A continuous interior path preserving the coefficient -/
 
 @[expose] public noncomputable section BoundaryContinuation
 
@@ -614,10 +606,7 @@ theorem tendsto_informationCoords_boundaryContinuation {s c : ℝ}
 
 end BoundaryContinuation
 
-/-! ## Strict information improvement along that path
-
-证明从非平凡的边界信道移向内部，可以在系数不变时严格增大互信息。
--/
+/-! ## Strict information improvement along that path -/
 
 public noncomputable section BoundaryImprovement
 

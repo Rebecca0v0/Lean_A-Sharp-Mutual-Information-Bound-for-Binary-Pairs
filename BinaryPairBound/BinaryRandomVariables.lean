@@ -9,18 +9,13 @@ public import Mathlib.Probability.Independence.Basic
 /-!
 # Binary probability laws and random-variable interfaces
 
-把参数形式接到四格概率表和任意概率空间上的二元随机变量，并验证二元系数及AGKN特例的对应。
-
-Read the sections below in order: they develop one mathematical goal in this file.
-All theorem names and mathematical statements from the original development are retained.
+Connect binary joint laws and measurable random variables to the scalar
+parameters, mutual information, contraction coefficients, and equality cases.
 -/
 
 namespace BinaryPairBound
 
-/-! ## Four-cell binary laws and the scalar theorem
-
-从四个联合概率恢复二元参数，并把主定理改写成二元联合分布的互信息结论。
--/
+/-! ## Four-cell binary laws and the scalar theorem -/
 
 @[expose] public noncomputable section BinaryLaw
 
@@ -199,10 +194,7 @@ end BinaryLaw
 
 end BinaryLaw
 
-/-! ## Equality of the finite coefficient and the binary parameter S
-
-证明有限字母表系数在二元分布和二元信道上，恰好等于论文的 S(s,c,d)。
--/
+/-! ## Equality of the finite coefficient and the binary parameter S -/
 
 @[expose] public noncomputable section BinaryKernel
 
@@ -436,10 +428,7 @@ end FiniteInfo
 
 end AGKNBinary
 
-/-! ## Actual binary random variables on any probability space
-
-从任意概率空间上的二元随机变量构造实际联合分布，并用通常的独立性陈述主定理。
--/
+/-! ## Actual binary random variables on any probability space -/
 
 @[expose] public noncomputable section RandomVariables
 
@@ -582,10 +571,7 @@ theorem binary_random_variable_equality_iff (W Z : Ω → Bool)
 
 end RandomVariables
 
-/-! ## Finite event probabilities and binary observations
-
-把任意概率空间上的有限取值随机变量变成有限概率表，并验证二元函数输出的概率。
--/
+/-! ## Finite event probabilities and binary observations -/
 
 @[expose] public noncomputable section FiniteRandomVariables
 

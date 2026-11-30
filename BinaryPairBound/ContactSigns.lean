@@ -13,18 +13,13 @@ public import Mathlib.Tactic.Ring
 /-!
 # Strict information-derivative signs along contact families
 
-把附录C的单调性、反射位置和符号估计完整接到实际接触族，证明互信息导数的严格符号。
-
-Read the sections below in order: they develop one mathematical goal in this file.
-All theorem names and mathematical statements from the original development are retained.
+The scalar estimates from Appendix C and reflection of contact points determine strict
+signs for derivatives of mutual information.
 -/
 
 namespace BinaryPairBound
 
-/-! ## Scalar inequalities for the strict derivative signs
-
-证明附录 C 所用双曲函数表达式的单调性和正性，为后面的符号判断提供不等式。
--/
+/-! ## Scalar inequalities for the strict derivative signs -/
 
 @[expose] public noncomputable section Hyperbolic
 
@@ -167,10 +162,7 @@ theorem contactHyperbolicExpression_pos {w v : ℝ} (hw : 0 < w) (hwv : w < v) :
 
 end Hyperbolic
 
-/-! ## Monotonicity of the contact sign expression
-
-证明用于判断导数正负的标量 contactQ 随第二个接触点严格增加。
--/
+/-! ## Monotonicity of the contact sign expression -/
 
 @[expose] public noncomputable section ContactMonotonicity
 
@@ -283,10 +275,7 @@ theorem contactQ_strictMonoOn {p s qv kv : ℝ}
 
 end ContactMonotonicity
 
-/-! ## Reflection of contact points
-
-定义关于特殊输入位置的接触点反射，并证明局部比值及输出参数的反射关系。
--/
+/-! ## Reflection of contact points -/
 
 @[expose] public noncomputable section ContactSymmetry
 
@@ -539,10 +528,7 @@ theorem logOdds_distinguishedInput_nonneg {c d : ℝ}
 
 end ContactSymmetry
 
-/-! ## Positivity at the reflected contact
-
-把双曲函数不等式转成 contactQ 在反射接触点处的严格正性。
--/
+/-! ## Positivity at the reflected contact -/
 
 @[expose] public noncomputable section ReflectedSign
 
@@ -777,10 +763,7 @@ theorem contactQ_pos_of_reflection_le {s c d r : ℝ}
 
 end ReflectedSign
 
-/-! ## Placing actual contacts relative to the reflection
-
-证明真正的接触点位于反射位置的指定一侧，使反射处的符号结论可以用于实际接触点。
--/
+/-! ## Placing actual contacts relative to the reflection -/
 
 @[expose] public noncomputable section ContactPlacement
 
@@ -1042,10 +1025,7 @@ theorem normalizedOutputLogOdds_sum_ge_one_of_contact {lam s c d r : ℝ}
 
 end ContactPlacement
 
-/-! ## The output-direction derivative
-
-把沿输出概率方向变化的互信息导数，改写成可以由 contactQ 判断正负的形式。
--/
+/-! ## The output-direction derivative -/
 
 public noncomputable section OutputDirection
 
@@ -1153,10 +1133,7 @@ theorem informationCoords_output_curve_deriv_neg_of_reflection_le
 
 end OutputDirection
 
-/-! ## The two strict signs for actual supporting contacts
-
-把前面的计算合起来，证明实际接触点族沿相应输入或输出方向变化时，导数具有严格符号。
--/
+/-! ## The two strict signs for actual supporting contacts -/
 
 public section ContactSigns
 

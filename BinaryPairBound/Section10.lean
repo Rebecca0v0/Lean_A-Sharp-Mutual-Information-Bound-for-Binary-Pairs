@@ -1,4 +1,3 @@
-/-!done-/
 module
 
 public import BinaryPairBound.FiniteInformation
@@ -8,18 +7,13 @@ public import BinaryPairBound.Tensorization
 /-!
 # Section 10 for Boolean functions of IID observations
 
-在同一文件中证明两端函数处理、有限IID推论、DSBS特例和任意概率空间接口。
-
-Read the sections below in order: they develop one mathematical goal in this file.
-All theorem names and mathematical statements from the original development are retained.
+Prove data processing and the Section 10 bounds for Boolean functions
+of IID samples, including DSBS sources and measurable random variables.
 -/
 
 namespace BinaryPairBound
 
-/-! ## Two-sided deterministic processing
-
-证明对两边分别应用二元值函数不会增大系数，并把主定理应用到函数输出。
--/
+/-! ## Two-sided deterministic processing -/
 
 @[expose] public noncomputable section FiniteProcessing
 
@@ -185,10 +179,7 @@ end FiniteInfo
 
 end FiniteProcessing
 
-/-! ## The finite-source IID bound and DSBS corollary
-
-对有限字母表来源的 IID 样本和任意二元值函数，证明论文第 10 节的上界及 DSBS 推论。
--/
+/-! ## The finite-source IID bound and DSBS corollary -/
 
 @[expose] public noncomputable section Section10
 
@@ -288,10 +279,7 @@ end FiniteInfo
 
 end AGKNIID
 
-/-! ## The same IID conclusions on arbitrary probability spaces
-
-把有限乘积概率表上的结论接到任意概率空间上满足 IID 联合分布条件的随机变量。
--/
+/-! ## The same IID conclusions on arbitrary probability spaces -/
 
 @[expose] public noncomputable section Section10RandomVariables
 

@@ -10,18 +10,13 @@ public import BinaryPairBound.BoundaryImprovement
 /-!
 # Theorem 2.1 and its complete equality classification
 
-合并边界排除、内部极大值结论和特殊输入上界，完整证明Theorem 2.1与固定系数最优值。
-
-Read the sections below in order: they develop one mathematical goal in this file.
-All theorem names and mathematical statements from the original development are retained.
+Combine boundary exclusion, interior maximizer analysis, and the merging
+bound to prove Theorem 2.1 and the fixed-cap optimum.
 -/
 
 namespace BinaryPairBound
 
-/-! ## Relabeling and endpoint reductions
-
-证明只需处理重标记后、系数不在端点的情形，就足以推出原来的不等式。
--/
+/-! ## Relabeling and endpoint reductions -/
 
 @[expose] public section Reduction
 
@@ -58,10 +53,7 @@ theorem sharpBound_iff_normalized : SharpBound ↔ NormalizedSharpBound := by
 
 end Reduction
 
-/-! ## Assembly from the maximizer conclusion
-
-说明一旦知道所有规范化极大值都位于特殊输入位置，怎样推出主定理的不等式和完整取等条件。
--/
+/-! ## Assembly from the maximizer conclusion -/
 
 @[expose] public section Main
 
@@ -144,10 +136,7 @@ theorem mainTheorem_of_maximizersMerge (hmerge : MaximizersMerge) : MainTheorem 
 
 end Main
 
-/-! ## Proving the maximizer conclusion and completing Theorem 2.1
-
-证明上一文件所需的极大值结论，完成无需额外证明前提的主定理。
--/
+/-! ## Proving the maximizer conclusion and completing Theorem 2.1 -/
 
 public section MainProof
 

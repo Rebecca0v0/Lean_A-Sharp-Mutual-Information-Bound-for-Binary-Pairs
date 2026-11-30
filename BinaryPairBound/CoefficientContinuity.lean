@@ -9,18 +9,13 @@ public import Mathlib.Topology.Order.Compact
 /-!
 # Continuity of the exact KL coefficient
 
-求出KL比值的对角线极限，并证明输入、信道一起变化时真实系数的连续性。
-
-Read the sections below in order: they develop one mathematical goal in this file.
-All theorem names and mathematical statements from the original development are retained.
+The diagonal KL-ratio limit gives a continuous extension and continuity of the exact
+coefficient in the nondegenerate region.
 -/
 
 namespace BinaryPairBound
 
-/-! ## The diagonal KL limit and attainment of the extended ratio
-
-求出 KL 比值在测试输入趋近原输入时的极限，并用它补上比值的对角线取值。
--/
+/-! ## The diagonal KL limit and attainment of the extended ratio -/
 
 @[expose] public noncomputable section RatioContinuity
 
@@ -203,10 +198,7 @@ theorem exists_testInput_eq_S {s c d : ℝ} (hs : s ∈ Ioo (0 : ℝ) 1)
 
 end RatioContinuity
 
-/-! ## Continuity when input and channel vary together
-
-证明输入和信道一起变化时，补全后的比值及非退化区域内的系数连续变化。
--/
+/-! ## Continuity when input and channel vary together -/
 
 @[expose] public noncomputable section JointRatioContinuity
 
