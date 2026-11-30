@@ -8,6 +8,8 @@ public import BinaryPairBound.Curvature_and_Channel_Cap
 
 The sharp bound and equality cases at the merging input, with DSBS witnesses attaining
 every admissible coefficient.
+
+Key results: `merging_sharp_bound`, `merging_sharp_eq_iff_dsbs`, `exists_sharp_cap_witness`.
 -/
 
 namespace BinaryPairBound
