@@ -12,6 +12,9 @@ public import Mathlib.Tactic.Positivity
 
 Develop finite laws and channels, and identify the contraction coefficient
 with the standard KL-ratio supremum, including zero-mass atoms.
+
+Key results: `FiniteInfo.standardKLCoefficient`, `FiniteInfo.coefficient_eq_standardKLCoefficient`,
+`FiniteInfo.relativeEntropy_dataProcessing`.
 -/
 
 namespace BinaryPairBound
