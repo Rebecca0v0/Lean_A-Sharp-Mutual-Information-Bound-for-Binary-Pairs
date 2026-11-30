@@ -11,6 +11,8 @@ public import Mathlib.Topology.Order.Compact
 
 The diagonal KL-ratio limit gives a continuous extension and continuity of the exact
 coefficient in the nondegenerate region.
+
+Key results: `tendsto_klRatio_nhdsNE`, `exists_extendedRatio_eq_S`, `continuousAt_S_comp`.
 -/
 
 namespace BinaryPairBound
