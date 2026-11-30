@@ -12,6 +12,8 @@ public import Mathlib.Tactic.Linarith
 
 Bounds for mutual information and `phi`, invariance under relabeling, and equality at
 coefficient endpoints.
+
+Key results: `J_eq_zero_iff_independent`, `S_output_flip`, `sharp_equality_iff_of_S_one`.
 -/
 
 namespace BinaryPairBound
