@@ -10,6 +10,9 @@ public import Mathlib.Analysis.Convex.Jensen
 
 Interior contact points and outer bitangents establish the global KL constraint and
 uniqueness of the supporting line.
+
+Key results: `exists_ordered_interior_contacts`, `klCap_of_outer_bitangent_local`,
+`outer_bitangent_unique`.
 -/
 
 namespace BinaryPairBound
