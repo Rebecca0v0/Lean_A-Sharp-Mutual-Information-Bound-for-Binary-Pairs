@@ -3,8 +3,9 @@ module
 import BinaryPairBound
 
 /-!
-Guarded axiom checks for the verified milestones and the unconditional
-Theorem 2.1. Only the standard foundational axioms listed below are accepted.
+Guarded axiom checks for the scalar theorem, probability interfaces, finite KL
+coefficients, tensorization, IID bounds, and directionality results.
+Only the standard foundational axioms listed below are accepted.
 Whitespace-insensitive message matching accommodates Lean's line wrapping;
 axiom names and theorem names must match exactly.
 -/
