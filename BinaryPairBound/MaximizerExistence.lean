@@ -10,6 +10,8 @@ public import Mathlib.Topology.Order.Compact
 
 Mutual information attains a maximum under a coefficient cap, and nontrivial maximizers
 admit a nondegenerate normalization.
+
+Key results: `exists_cap_maximizer`, `exists_nontrivial_normalized_maximizer`.
 -/
 
 namespace BinaryPairBound
