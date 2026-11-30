@@ -15,6 +15,9 @@ public import Mathlib.Tactic.Ring
 
 The scalar estimates from Appendix C and reflection of contact points determine strict
 signs for derivatives of mutual information.
+
+Key results: `informationCoords_supporting_input_curve_deriv_pos`,
+`informationCoords_supporting_output_curve_deriv_neg`.
 -/
 
 namespace BinaryPairBound
