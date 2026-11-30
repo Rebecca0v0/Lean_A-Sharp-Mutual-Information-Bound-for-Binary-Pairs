@@ -48,7 +48,7 @@ The source is organized into **17 mathematical chapters**. Each chapter collects
 the definitions, supporting lemmas, and conclusion for one mathematical goal.
 The [project proof blueprint](blueprint.md) explains the arguments and key Lean
 declarations for all four parts below. Its chapters follow source dependencies;
-this README presents the mathematical statements by topic.
+this README groups the statements and their Lean entry points by mathematical topic.
 
 For the complete derivation of equation (4.1), start with
 [Entropy-KL_Basics.lean](BinaryPairBound/Entropy-KL_Basics.lean).
