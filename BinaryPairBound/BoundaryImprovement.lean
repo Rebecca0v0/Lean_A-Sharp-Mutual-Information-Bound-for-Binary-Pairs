@@ -11,6 +11,9 @@ public import BinaryPairBound.InteriorMaximizers
 
 A continuation from a nontrivial boundary channel preserves the coefficient and strictly
 increases mutual information.
+
+Key results: `S_zero_right`, `existsUnique_boundary_continuation`,
+`boundary_improvement_zero_right`.
 -/
 
 namespace BinaryPairBound
