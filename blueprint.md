@@ -8,8 +8,8 @@ arXiv:2611.02392v1 (2 November 2026). Equation numbers refer to that version.
 This blueprint covers the whole formalization: probability definitions and
 parametrization, Theorem 2.1, the Section 10 consequences, and directionality
 of the contraction coefficient. The [README](README.md#mathematical-content)
-states the results by mathematical topic; this blueprint explains their proofs
-and key Lean declarations in source dependency order.
+states the results by mathematical topic; this blueprint traces the proof steps,
+identifies their Lean declarations, and gives a reading order that follows their dependencies.
 
 | Mathematical topic | Chapters in this blueprint |
 |---|---|
