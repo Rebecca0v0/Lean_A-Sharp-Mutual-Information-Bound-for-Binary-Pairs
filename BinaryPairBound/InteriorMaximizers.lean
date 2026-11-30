@@ -11,6 +11,8 @@ public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 
 Cap saturation and stationarity along feasible variations exclude distinct contacts at
 an interior maximizer.
+
+Key results: `interior_cap_maximizer_saturates`, `interior_cap_maximizer_distinguishedInput`.
 -/
 
 namespace BinaryPairBound
