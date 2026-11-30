@@ -8,6 +8,9 @@ public import BinaryPairBound.BinaryRandomVariables
 
 Prove the bidirectional minimum bound, strictness for unequal coefficients,
 and attainment at equal coefficients, including random-variable formulations.
+
+Key results: `bidirectional_equality_iff`, `bidirectional_strict_of_ne`,
+`equal_directed_cap_optimum`.
 -/
 
 namespace BinaryPairBound
