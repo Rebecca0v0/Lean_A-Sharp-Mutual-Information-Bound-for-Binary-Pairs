@@ -12,6 +12,8 @@ public import BinaryPairBound.BoundaryImprovement
 
 Combine boundary exclusion, interior maximizer analysis, and the merging
 bound to prove Theorem 2.1 and the fixed-cap optimum.
+
+Key results: `mainTheorem`, `sharp_equality_iff`, `fixed_cap_optimum`.
 -/
 
 namespace BinaryPairBound
