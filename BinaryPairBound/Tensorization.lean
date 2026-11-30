@@ -7,6 +7,9 @@ public import BinaryPairBound.Finite_KL_Coefficient
 
 Prove entropy convexity, product contraction, and exact tensorization
 for every positive number of IID copies.
+
+Key results: `FiniteInfo.log_sum_inequality`, `FiniteInfo.Contracts.prod`,
+`FiniteInfo.coefficient_power_succ`.
 -/
 
 namespace BinaryPairBound
