@@ -12,6 +12,11 @@ public import Mathlib.Tactic.Ring
 
 /-!
 # From definitions to (4.1)
+
+Define the scalar quantities, prove the tangent-gap identity, and relate the
+coefficient to KL and supporting-tangent bounds.
+
+Key results: `equation_4_1`, `D_dataProcessing`, `S_le_iff_supporting_tangent`.
 -/
 
 namespace BinaryPairBound
