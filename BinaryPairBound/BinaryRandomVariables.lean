@@ -11,6 +11,9 @@ public import Mathlib.Probability.Independence.Basic
 
 Connect binary joint laws and measurable random variables to the scalar
 parameters, mutual information, contraction coefficients, and equality cases.
+
+Key results: `FiniteInfo.coefficient_binary`, `binary_random_variable_bound`,
+`binary_random_variable_equality_iff`.
 -/
 
 namespace BinaryPairBound
