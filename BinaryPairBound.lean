@@ -18,4 +18,7 @@ public import BinaryPairBound.Tensorization
 public import BinaryPairBound.IID_Boolean_Bounds
 public import BinaryPairBound.Directionality
 
-/-! Public entry point for the complete mathematical development. -/
+/-!
+Public entry point importing all 17 mathematical chapters: the scalar theorem,
+probability interfaces, IID corollaries, and directionality results.
+-/
