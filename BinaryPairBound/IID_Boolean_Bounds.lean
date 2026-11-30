@@ -1,6 +1,6 @@
 module
 
-public import BinaryPairBound.FiniteInformation
+public import BinaryPairBound.Finite_KL_Coefficient
 public import BinaryPairBound.BinaryRandomVariables
 public import BinaryPairBound.Tensorization
 

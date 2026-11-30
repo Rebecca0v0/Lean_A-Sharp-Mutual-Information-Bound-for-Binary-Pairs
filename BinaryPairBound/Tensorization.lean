@@ -1,6 +1,6 @@
 module
 
-public import BinaryPairBound.FiniteInformation
+public import BinaryPairBound.Finite_KL_Coefficient
 
 /-!
 # Exact tensorization for independent finite sources

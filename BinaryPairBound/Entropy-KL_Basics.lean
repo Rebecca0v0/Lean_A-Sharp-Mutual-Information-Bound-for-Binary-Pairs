@@ -51,7 +51,7 @@ def klRatios (s c d : ℝ) : Set ℝ :=
 /-- Distribution-dependent contraction coefficient, with the paper's zero convention.
 
 Nonemptiness and boundedness of `klRatios` under `Valid` and
-`Nondegenerate` are proved in `BinaryInformation.lean`, using binary data processing.
+`Nondegenerate` are proved in `Entropy-KL_Basics.lean`, using binary data processing.
 -/
 def S (s c d : ℝ) : ℝ := by
   classical

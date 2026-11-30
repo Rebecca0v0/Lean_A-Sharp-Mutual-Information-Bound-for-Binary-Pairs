@@ -1,8 +1,8 @@
 module
 
-public import BinaryPairBound.BinaryInformation
-public import BinaryPairBound.InformationBounds
-public import BinaryPairBound.SharpMerging
+public import BinaryPairBound.«Entropy-KL_Basics»
+public import BinaryPairBound.Endpoints_and_Symmetry
+public import BinaryPairBound.«Merging-Contact_Bound»
 public import Mathlib.Topology.Order.Compact
 
 /-!

@@ -1,7 +1,7 @@
 module
 
-public import BinaryPairBound.InformationBounds
-public import BinaryPairBound.ChannelGeometry
+public import BinaryPairBound.Endpoints_and_Symmetry
+public import BinaryPairBound.Curvature_and_Channel_Cap
 public import BinaryPairBound.CoefficientContinuity
 public import Mathlib.Analysis.Convex.Jensen
 

@@ -1,8 +1,8 @@
 module
 
-public import BinaryPairBound.BinaryInformation
-public import BinaryPairBound.InformationBounds
-public import BinaryPairBound.ChannelGeometry
+public import BinaryPairBound.«Entropy-KL_Basics»
+public import BinaryPairBound.Endpoints_and_Symmetry
+public import BinaryPairBound.Curvature_and_Channel_Cap
 public import BinaryPairBound.CoefficientContinuity
 public import BinaryPairBound.SupportingContacts
 public import Mathlib.Analysis.Calculus.ImplicitContDiff

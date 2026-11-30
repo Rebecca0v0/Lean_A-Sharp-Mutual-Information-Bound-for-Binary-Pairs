@@ -1,7 +1,7 @@
 module
 
 public import BinaryPairBound.MainTheorem
-public import BinaryPairBound.FiniteInformation
+public import BinaryPairBound.Finite_KL_Coefficient
 public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 public import Mathlib.MeasureTheory.Measure.Real
 public import Mathlib.Probability.Independence.Basic

@@ -1,6 +1,6 @@
 module
 
-public import BinaryPairBound.BinaryInformation
+public import BinaryPairBound.«Entropy-KL_Basics»
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.Analysis.Convex.Deriv
 public import Mathlib.Analysis.Convex.Function

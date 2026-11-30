@@ -9,7 +9,8 @@ The project uses Lean **4.35.0** and mathlib **4.35.0**, pinned to mathlib
 commit `56a005855ea17e0b0958f73ec801ae140b0a1679` in `lake-manifest.json`.
 All **17 source modules** are imported by the root module and built. `Audit.lean`
 contains **143 guarded axiom checks** for the scalar theorem, random-variable interface,
-KL interpretation, tensorization, data processing, and Section 10 consequences.
+KL interpretation, tensorization, data processing, Section 10 consequences, and
+directionality results.
 There are no `sorry` placeholders or additional axioms. Only `propext`,
 `Classical.choice`, and `Quot.sound` are accepted by the audit.
 
@@ -45,9 +46,12 @@ are excluded from version control. No global shell settings are changed.
 
 The source is organized into **17 mathematical chapters**. Each chapter collects
 the definitions, supporting lemmas, and conclusion for one mathematical goal.
+The [project proof blueprint](blueprint.md) explains the arguments and key Lean
+declarations for all four parts below. Its chapters follow source dependencies;
+this README presents the mathematical statements by topic.
+
 For the complete derivation of equation (4.1), start with
-[BinaryInformation.lean](BinaryPairBound/BinaryInformation.lean). The
-[proof blueprint](blueprint.md) gives a chapter-by-chapter reading order.
+[Entropy-KL_Basics.lean](BinaryPairBound/Entropy-KL_Basics.lean).
 
 The mathematical content is organized into four parts:
 
@@ -115,7 +119,7 @@ binary parametrization above, including deterministic cases.
 On finite alphabets, $0\lt D(Q\Vert P)\lt\infty$ is encoded by
 `Supported Q P` and `Q ≠ P`. `standardKLCoefficient` uses this domain and an
 explicit zero value when it is empty. Its equality with the internal
-coefficient used by the proofs is verified in [FiniteInformation.lean](BinaryPairBound/FiniteInformation.lean).
+coefficient used by the proofs is verified in [Finite_KL_Coefficient.lean](BinaryPairBound/Finite_KL_Coefficient.lean).
 
 **Lean entry points** (names below are in the `BinaryPairBound` namespace):
 
@@ -124,9 +128,12 @@ coefficient used by the proofs is verified in [FiniteInformation.lean](BinaryPai
 | The constructed joint law has $p_{ab}=\Pr(W=a,Z=b)$ | [BinaryRandomVariables.lean](BinaryPairBound/BinaryRandomVariables.lean): `binaryLaw` |
 | The parameters $s,c,d$ reproduce the displayed joint-probability matrix | [BinaryRandomVariables.lean](BinaryPairBound/BinaryRandomVariables.lean): `BinaryLaw.mass00`, `BinaryLaw.mass01`, `BinaryLaw.mass10`, `BinaryLaw.mass11` |
 | $I(W;Z)=J(s,c,d)$ | [BinaryRandomVariables.lean](BinaryPairBound/BinaryRandomVariables.lean): `BinaryLaw.mutualInfo_eq` |
-| The KL-ratio definition above gives $s^{\ast}(W;Z)=S(s,c,d)$ | [FiniteInformation.lean](BinaryPairBound/FiniteInformation.lean): `FiniteInfo.coefficient_eq_standardKLCoefficient`; [BinaryRandomVariables.lean](BinaryPairBound/BinaryRandomVariables.lean): `FiniteInfo.coefficient_binary` |
+| The KL-ratio definition above gives $s^{\ast}(W;Z)=S(s,c,d)$ | [Finite_KL_Coefficient.lean](BinaryPairBound/Finite_KL_Coefficient.lean): `FiniteInfo.coefficient_eq_standardKLCoefficient`; [BinaryRandomVariables.lean](BinaryPairBound/BinaryRandomVariables.lean): `FiniteInfo.coefficient_binary` |
 | $W,Z$ are independent iff $s=0$, $s=1$, or $c+d=1$ | [BinaryRandomVariables.lean](BinaryPairBound/BinaryRandomVariables.lean): `BinaryLaw.independent_iff`, `binaryLaw.independent_iff` |
 | The joint law is DSBS iff $s=1/2$ and $c=d$ | [BinaryRandomVariables.lean](BinaryPairBound/BinaryRandomVariables.lean): `BinaryLaw.dsbs_iff` |
+
+The [definitions and correspondence chapters](blueprint.md#1314-standard-probability-definitions-and-the-binary-parameters)
+explain these constructions and their proofs.
 
 ## 2. Theorem 2.1: the main bound and equality cases
 
@@ -166,12 +173,12 @@ for measurable binary random variables on any probability space.
 | Equality in (1.1): $I(W;Z)=\phi(s^{\ast}(W;Z))$ iff $W,Z$ are independent or DSBS | [BinaryRandomVariables.lean](BinaryPairBound/BinaryRandomVariables.lean): `binary_random_variable_equality_iff` |
 | Equation (3.1): the maximum of $J$ under $S\leq\lambda$ is $\phi(\lambda)$, for $\lambda\in[0,1]$ | [MainTheorem.lean](BinaryPairBound/MainTheorem.lean): `fixed_cap_optimum` |
 
-`MainTheorem` in [BinaryInformation.lean](BinaryPairBound/BinaryInformation.lean)
+`MainTheorem` in [Entropy-KL_Basics.lean](BinaryPairBound/Entropy-KL_Basics.lean)
 names the first two statements together; `mainTheorem` in
 [MainTheorem.lean](BinaryPairBound/MainTheorem.lean) is their proof.
 
-The proof map for `mainTheorem` is in the
-[proof blueprint](blueprint.md#theorem-21-proof-map).
+See the [Theorem 2.1 proof map](blueprint.md#theorem-21-proof-map)
+within the project blueprint for the proof of `mainTheorem`.
 
 ## 3. Section 10: corollaries for Boolean functions of IID samples
 
@@ -203,10 +210,13 @@ properties used to prove them.
 
 | Statement and meaning | File and declarations |
 |---|---|
-| **General finite source:** $I(f(X^n);g(Y^n))\leq\phi(s^{\ast}(X;Y))$. The bound depends only on the joint distribution of $(X,Y)$ and holds for every sample size and every binary-valued $f,g$. | [Section10.lean](BinaryPairBound/Section10.lean): `FiniteInfo.iid_binary_bound`, `FiniteInfo.iid_joint_binary_bound` |
-| **DSBS source:** $I(f(X^n);g(Y^n))\leq I(X;Y)$. The two binary outputs share at most as much mutual information as one original source pair. | [Section10.lean](BinaryPairBound/Section10.lean): `FiniteInfo.iid_dsbs_binary_bound`, `FiniteInfo.iid_dsbs_binary_bound_entropy` |
+| **General finite source:** $I(f(X^n);g(Y^n))\leq\phi(s^{\ast}(X;Y))$. The bound depends only on the joint distribution of $(X,Y)$ and holds for every sample size and every binary-valued $f,g$. | [IID_Boolean_Bounds.lean](BinaryPairBound/IID_Boolean_Bounds.lean): `FiniteInfo.iid_binary_bound`, `FiniteInfo.iid_joint_binary_bound` |
+| **DSBS source:** $I(f(X^n);g(Y^n))\leq I(X;Y)$. The two binary outputs share at most as much mutual information as one original source pair. | [IID_Boolean_Bounds.lean](BinaryPairBound/IID_Boolean_Bounds.lean): `FiniteInfo.iid_dsbs_binary_bound`, `FiniteInfo.iid_dsbs_binary_bound_entropy` |
 | **Tensorization:** $s^{\ast}(X^n;Y^n)=s^{\ast}(X;Y)$ for $n\geq1$. Independent repetition leaves the directed KL contraction coefficient unchanged. | [Tensorization.lean](BinaryPairBound/Tensorization.lean): `FiniteInfo.coefficient_power_succ` |
-| **Data processing:** $s^{\ast}(f(X^n);g(Y^n))\leq s^{\ast}(X^n;Y^n)$. Applying $f$ and $g$ separately cannot increase the directed KL contraction coefficient. | [Section10.lean](BinaryPairBound/Section10.lean): `FiniteInfo.processedLaw_contraction_le` |
+| **Data processing:** $s^{\ast}(f(X^n);g(Y^n))\leq s^{\ast}(X^n;Y^n)$. Applying $f$ and $g$ separately cannot increase the directed KL contraction coefficient. | [IID_Boolean_Bounds.lean](BinaryPairBound/IID_Boolean_Bounds.lean): `FiniteInfo.processedLaw_contraction_le` |
+
+The [tensorization and Section 10 chapters](blueprint.md#1516-tensorization-and-section-10)
+explain this proof chain and its formulation for measurable IID observations.
 
 ## 4. Directionality of the contraction coefficient
 
@@ -250,3 +260,6 @@ $s^{\ast}(W;Z)=s^{\ast}(Z;W)=t$.
 | $I(W;Z)=\phi(\min(a,b))$ $\iff (W\perp Z)\lor\mathrm{DSBS}(W,Z)$ | [Directionality.lean](BinaryPairBound/Directionality.lean): `bidirectional_equality_iff` |
 | $a\ne b\ \Longrightarrow$ $I(W;Z)\lt\phi(\min(a,b))$ | [Directionality.lean](BinaryPairBound/Directionality.lean): `bidirectional_strict_of_ne`, `prescribed_bidirectional_strict`, `binary_random_variable_bidirectional_strict` |
 | $\forall t\in[0,1],$ $\max_{a=b=t}I(W;Z)=\phi(t)$, attained by a DSBS | [Directionality.lean](BinaryPairBound/Directionality.lean): `equal_directed_cap_optimum` |
+
+The [directionality chapter](blueprint.md#17-directionality) explains these
+deductions and distinguishes them from the remaining optimization problem.

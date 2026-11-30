@@ -1,7 +1,7 @@
 module
 
-public import BinaryPairBound.BinaryInformation
-public import BinaryPairBound.ChannelGeometry
+public import BinaryPairBound.«Entropy-KL_Basics»
+public import BinaryPairBound.Curvature_and_Channel_Cap
 public import BinaryPairBound.MaximizerExistence
 public import Mathlib.Analysis.Calculus.LHopital
 public import Mathlib.Topology.Order.Compact

@@ -1,9 +1,9 @@
 module
 
-public import BinaryPairBound.BinaryInformation
-public import BinaryPairBound.InformationBounds
-public import BinaryPairBound.ChannelGeometry
-public import BinaryPairBound.SharpMerging
+public import BinaryPairBound.«Entropy-KL_Basics»
+public import BinaryPairBound.Endpoints_and_Symmetry
+public import BinaryPairBound.Curvature_and_Channel_Cap
+public import BinaryPairBound.«Merging-Contact_Bound»
 public import BinaryPairBound.MaximizerExistence
 public import BinaryPairBound.CoefficientContinuity
 public import BinaryPairBound.SupportingContacts
@@ -12,10 +12,10 @@ public import BinaryPairBound.ContactSigns
 public import BinaryPairBound.InteriorMaximizers
 public import BinaryPairBound.BoundaryImprovement
 public import BinaryPairBound.MainTheorem
-public import BinaryPairBound.FiniteInformation
+public import BinaryPairBound.Finite_KL_Coefficient
 public import BinaryPairBound.BinaryRandomVariables
 public import BinaryPairBound.Tensorization
-public import BinaryPairBound.Section10
+public import BinaryPairBound.IID_Boolean_Bounds
 public import BinaryPairBound.Directionality
 
 /-! Public entry point for the complete mathematical development. -/

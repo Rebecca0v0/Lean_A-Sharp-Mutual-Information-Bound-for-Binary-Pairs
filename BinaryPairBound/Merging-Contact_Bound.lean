@@ -1,7 +1,7 @@
 module
 
-public import BinaryPairBound.InformationBounds
-public import BinaryPairBound.ChannelGeometry
+public import BinaryPairBound.Endpoints_and_Symmetry
+public import BinaryPairBound.Curvature_and_Channel_Cap
 
 /-!
 # Sharp bound and attainment at the merging input

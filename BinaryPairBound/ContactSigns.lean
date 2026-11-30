@@ -1,7 +1,7 @@
 module
 
-public import BinaryPairBound.BinaryInformation
-public import BinaryPairBound.ChannelGeometry
+public import BinaryPairBound.«Entropy-KL_Basics»
+public import BinaryPairBound.Curvature_and_Channel_Cap
 public import BinaryPairBound.SupportingContacts
 public import BinaryPairBound.ContactFamilies
 public import Mathlib.Analysis.Calculus.Deriv.Pow

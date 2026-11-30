@@ -1,15 +1,24 @@
-# Proof blueprint
+# Project proof blueprint
 
 Source: Qianmian Guo, *A Sharp Mutual Information Bound for Binary Pairs*,
 arXiv:2611.02392v1 (2 November 2026). Equation numbers refer to that version.
 
-## Completed target
+## Scope and navigation
 
-All intermediate results used to prove Theorem 2.1 are proved within this
-project. Applying `mainTheorem` requires no additional assumptions about
-those results.
+This blueprint covers the whole formalization: probability definitions and
+parametrization, Theorem 2.1, the Section 10 consequences, and directionality
+of the contraction coefficient. The [README](README.md#mathematical-content)
+states the results by mathematical topic; this blueprint explains their proofs
+and key Lean declarations in source dependency order.
 
-## Reading the reorganized source
+| Mathematical topic | Chapters in this blueprint |
+|---|---|
+| Definitions and parametrization | [1: scalar quantities](#1-binary-entropy-kl-and-the-complete-proof-of-equation-41) and [13–14: probability definitions and their correspondence](#1314-standard-probability-definitions-and-the-binary-parameters) |
+| Theorem 2.1, bound and equality | Chapter 1 followed by the [proof map for chapters 2–12](#theorem-21-proof-map); [chapter 14](#1314-standard-probability-definitions-and-the-binary-parameters) gives the random-variable formulation |
+| Section 10 corollaries | [15–16: tensorization, data processing, and IID bounds](#1516-tensorization-and-section-10) |
+| Directionality of the coefficient | [17: bidirectional bounds, strictness, and attainment](#17-directionality) |
+
+## Reading order
 
 The source has **17 mathematical chapters**. Read a chapter for its complete
 mathematical goal: its definitions, the lemmas needed for that goal, and the
@@ -18,12 +27,10 @@ reading the project dependencies.
 
 Start with the derivation of equation (4.1) below. Then follow the main-theorem
 chapters, the probability interfaces, the IID consequences, and directionality.
-The theorem names have been retained, so a declaration can still be found by
-searching for its existing name.
 
 ## 1. Binary entropy, KL, and the complete proof of equation (4.1)
 
-Read [BinaryInformation.lean](BinaryPairBound/BinaryInformation.lean).
+Read [Entropy-KL_Basics.lean](BinaryPairBound/Entropy-KL_Basics.lean).
 This chapter contains the parameter definitions, entropy and KL identities,
 the derivative calculations, equation (4.1), and the equivalent KL cap condition.
 
@@ -110,14 +117,18 @@ These are the constraint and geometry used in the later chapters.
 
 ## Theorem 2.1 proof map
 
+All intermediate results used to prove Theorem 2.1 are proved within this
+project. Applying `mainTheorem` requires no additional assumptions about
+those results.
+
 The following chapters complete the scalar theorem. Each row states the
 mathematical question answered in that file and names its main conclusions.
 
 | Order | Mathematical goal | Chapter and main conclusions |
 |---|---|---|
-| 2 | Establish basic bounds for mutual information and `phi`; settle the coefficient endpoints and relabeling. | [InformationBounds.lean](BinaryPairBound/InformationBounds.lean): `J_eq_zero_iff_independent`, `phi_increment_le`, `S_eq_zero_iff_independent`, `sharp_equality_iff_of_S_one` |
-| 3 | Determine the curve's convex and concave regions, the channel bound `eta`, and the distinguished input where the local bound is attained. | [ChannelGeometry.lean](BinaryPairBound/ChannelGeometry.lean): `S_le_eta`, `S_distinguishedInput_eq_eta`, `rhoSquared_two_roots` |
-| 4 | Prove the sharp bound at the distinguished input, classify equality there, and construct DSBS examples attaining every cap. | [SharpMerging.lean](BinaryPairBound/SharpMerging.lean): `merging_sharp_bound`, `merging_sharp_eq_iff_dsbs`, `exists_sharp_cap_witness` |
+| 2 | Establish basic bounds for mutual information and `phi`; settle the coefficient endpoints and relabeling. | [Endpoints_and_Symmetry.lean](BinaryPairBound/Endpoints_and_Symmetry.lean): `J_eq_zero_iff_independent`, `phi_increment_le`, `S_eq_zero_iff_independent`, `sharp_equality_iff_of_S_one` |
+| 3 | Determine the curve's convex and concave regions, the channel bound `eta`, and the distinguished input where the local bound is attained. | [Curvature_and_Channel_Cap.lean](BinaryPairBound/Curvature_and_Channel_Cap.lean): `S_le_eta`, `S_distinguishedInput_eq_eta`, `rhoSquared_two_roots` |
+| 4 | Prove the sharp bound at the distinguished input, classify equality there, and construct DSBS examples attaining every cap. | [Merging-Contact_Bound.lean](BinaryPairBound/Merging-Contact_Bound.lean): `merging_sharp_bound`, `merging_sharp_eq_iff_dsbs`, `exists_sharp_cap_witness` |
 | 5 | Show that mutual information attains a maximum under a prescribed coefficient cap. | [MaximizerExistence.lean](BinaryPairBound/MaximizerExistence.lean): `exists_cap_maximizer`, `exists_nontrivial_normalized_maximizer` |
 | 6 | Fill in the diagonal limit of the KL ratio and prove continuity when the input and channel vary. | [CoefficientContinuity.lean](BinaryPairBound/CoefficientContinuity.lean): `tendsto_klRatio_nhdsNE`, `exists_extendedRatio_eq_S`, `continuousAt_S_comp` |
 | 7 | Locate distinct interior contact points and show that the outer common tangent supplies the global KL constraint. | [SupportingContacts.lean](BinaryPairBound/SupportingContacts.lean): `exists_ordered_interior_contacts`, `klCap_of_outer_bitangent_local`, `outer_bitangent_unique` |
@@ -131,7 +142,8 @@ The final argument is as follows. For a cap between zero and one, choose a
 maximizer. The boundary improvement shows that its channel lies in the
 interior. At an interior maximum, a feasible smooth variation has derivative
 zero. The strict derivative signs exclude distinct contacts, so the input
-must be the distinguished merging input. The bound from `SharpMerging`
+must be the distinguished merging input. The bound from
+[Merging-Contact_Bound.lean](BinaryPairBound/Merging-Contact_Bound.lean)
 therefore applies to the maximizer and hence to every point under the cap.
 
 For equality, any source attaining the bound is itself a cap maximizer.
@@ -140,11 +152,12 @@ At coefficient zero, equality is independence; coefficient one is treated
 by the entropy maximum. Relabeling covers negative channel slopes.
 
 Maximizer existence uses closed cap sets and compactness. It does not require
-the joint-continuity result proved in the following chapter.
+the joint-continuity result in chapter 6,
+[CoefficientContinuity.lean](BinaryPairBound/CoefficientContinuity.lean).
 
 ## 13–14. Standard probability definitions and the binary parameters
 
-Read [FiniteInformation.lean](BinaryPairBound/FiniteInformation.lean) for the
+Read [Finite_KL_Coefficient.lean](BinaryPairBound/Finite_KL_Coefficient.lean) for the
 finite-alphabet definitions and their complete coefficient correspondence.
 The chapter starts with laws and channels, proves the entropy contraction
 facts, and identifies the internal coefficient with
@@ -177,7 +190,7 @@ products, induction over IID copies, and the reverse inequality obtained by
 testing a single coordinate. `FiniteInfo.coefficient_power_succ` proves exact
 coefficient equality for every positive number of copies.
 
-Read [Section10.lean](BinaryPairBound/Section10.lean) for the remaining
+Read [IID_Boolean_Bounds.lean](BinaryPairBound/IID_Boolean_Bounds.lean) for the remaining
 argument in one place. `processedLaw_contraction_le` proves that separately
 applying Boolean functions does not increase the coefficient.
 `iid_binary_bound` combines that fact with `Contracts.power` and Theorem 2.1:
@@ -221,6 +234,6 @@ The root [BinaryPairBound.lean](BinaryPairBound.lean) imports all 17 chapters.
 [README verification instructions](README.md#verification) for the pinned
 versions and setup.
 
-The contact results used by the proof are established at every dependent,
-nonmerging interior source's actual cap. A separate arbitrary-cap version of
-all of the paper's Lemma 4.1 is not claimed.
+The contact results used in the scalar Theorem 2.1 proof are established at
+every dependent, nonmerging interior source's actual cap. A separate
+arbitrary-cap version of all of the paper's Lemma 4.1 is not claimed.

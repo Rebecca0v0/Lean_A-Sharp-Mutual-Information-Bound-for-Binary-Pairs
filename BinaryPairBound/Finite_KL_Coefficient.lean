@@ -1,6 +1,6 @@
 module
 
-public import BinaryPairBound.BinaryInformation
+public import BinaryPairBound.«Entropy-KL_Basics»
 public import Mathlib.Analysis.Convex.Jensen
 public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 public import Mathlib.Tactic.FieldSimp
