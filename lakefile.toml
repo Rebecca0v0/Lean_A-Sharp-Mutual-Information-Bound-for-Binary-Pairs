@@ -1,3 +1,4 @@
+# Define the Lean library, default build target, and mathlib dependency.
 name = "BinaryPairBound"
 version = "0.1.0"
 defaultTargets = ["BinaryPairBound"]
