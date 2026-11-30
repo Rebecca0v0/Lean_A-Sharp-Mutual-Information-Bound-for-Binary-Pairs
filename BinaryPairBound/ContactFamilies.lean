@@ -12,6 +12,8 @@ public import Mathlib.Analysis.Calculus.ImplicitContDiff
 
 An invertible contact Jacobian allows the implicit function theorem to construct smooth
 families preserving the coefficient constraint.
+
+Key results: `contactSystem_partial_isInvertible`, `exists_feasible_contact_family`.
 -/
 
 namespace BinaryPairBound
