@@ -9,6 +9,9 @@ public import BinaryPairBound.Tensorization
 
 Prove data processing and the Section 10 bounds for Boolean functions
 of IID samples, including DSBS sources and measurable random variables.
+
+Key results: `FiniteInfo.iid_joint_binary_bound`, `FiniteInfo.iid_dsbs_binary_bound`,
+`iid_joint_random_variable_bound`.
 -/
 
 namespace BinaryPairBound
